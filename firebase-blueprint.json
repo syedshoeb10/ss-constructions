@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "A design service offered by SS Constructions",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string", "format": "uri" },
+        "category": { "type": "string", "enum": ["Interior", "Exterior", "Landscape"] }
+      },
+      "required": ["title", "description", "category"]
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "User inquiry from the contact form",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "PortfolioItem": {
+      "title": "Portfolio Item",
+      "description": "A past project completed by SS Constructions",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "image": { "type": "string", "format": "uri" },
+        "description": { "type": "string" }
+      },
+      "required": ["title", "category", "image"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": "Service",
+      "description": "Collections of design services"
+    },
+    "/contacts/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "User inquiries"
+    },
+    "/portfolio/{itemId}": {
+      "schema": "PortfolioItem",
+      "description": "Gallery items"
+    }
+  }
+}
